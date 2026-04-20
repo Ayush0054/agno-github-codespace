@@ -5,11 +5,16 @@
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "postCreateCommand": "pip install --upgrade pip && pip install -r requirements.txt",
+  "postAttachCommand": {
+    "agentos": "python main.py"
+  },
   "forwardPorts": [7777],
   "portsAttributes": {
     "7777": {
       "label": "AgentOS",
-      "onAutoForward": "openPreview"
+      "visibility": "public",
+      "onAutoForward": "openPreview",
+      "protocol": "http"
     }
   },
   "customizations": {
